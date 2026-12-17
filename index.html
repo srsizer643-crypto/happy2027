@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ظرف نص الليل | Happy 2027</title>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="net" hidden>📡 مفيش إنترنت. وصّل النت وجرب تاني.</div>
+<button id="mute" aria-label="الصوت">🔊</button>
+<main>
+<section id="loading" class="screen on"><div class="seal spin">★</div><p>بنجهز الظرف...</p></section>
+<section id="login" class="screen">
+  <div class="seal">★</div><p class="brand">ظرف نص الليل</p>
+  <h1 dir="ltr">HAPPY NEW YEAR <b>2027</b></h1>
+  <p>في مفاجأة مستنياك 🎁</p>
+  <input id="name" placeholder="اسمك" maxlength="40" autocomplete="off">
+  <input id="code" placeholder="الكود السري" maxlength="64" dir="ltr" autocomplete="off" autocapitalize="characters">
+  <p id="err" class="err" role="alert"></p>
+  <button id="go" class="btn">افتح مفاجأتك</button>
+</section>
+<section id="mission" class="screen"><h2 id="mTitle"></h2><div id="mArea"></div><button id="skip" class="link" hidden>تخطي المهمة</button></section>
+<section id="hack" class="screen"><h2 id="hackText" dir="ltr"></h2></section>
+<section id="gift" class="screen"><button id="env" aria-label="افتح الظرف"><i class="flap"></i><i class="seal">★</i></button><p>دوس على الظرف</p></section>
+<section id="letter" class="screen">
+  <article id="card"><small>من <strong id="from"></strong></small><p id="body"></p></article>
+  <div class="next"><p>ودلوقتي دورك تبعت رسالتك وهديتك لأحلى ناس تعرفهم!</p><button id="make" class="btn">اصنع مفاجأتك الآن ✨</button><p id="soon"></p></div>
+</section>
+</main>
+<script src="config.js"></script>
+<script src="missions.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
