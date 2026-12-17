@@ -1,0 +1,49 @@
+:root{--bg:#160B2E;--gold:#F6C453;--pink:#FF5C9A;--blue:#46C7F2;--cream:#FFF7EA}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--cream);font-family:Tajawal,system-ui,sans-serif;font-size:1.1rem;text-align:center;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,var(--cream),transparent),radial-gradient(2px 2px at 70% 15%,var(--gold),transparent),radial-gradient(1.5px 1.5px at 40% 75%,var(--blue),transparent),radial-gradient(2px 2px at 85% 60%,var(--pink),transparent);background-size:220px 260px;animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:.8}}
+.screen{display:none;position:relative;min-height:100vh;min-height:100dvh;padding:60px 24px;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.screen.on{display:flex;animation:in .5s}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+h1,h2,.brand{font-family:Lalezar,Tajawal,sans-serif;font-weight:400}
+h1{font-size:2rem;line-height:1.2}
+h1 b{display:block;font-size:4.5rem;font-weight:400;color:var(--gold)}
+.brand{color:var(--gold);font-size:1.5rem}
+.seal{display:grid;place-items:center;width:64px;height:64px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe29a,var(--gold) 55%,#b8862b);color:var(--bg);font-size:2rem;font-style:normal}
+.spin{animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+input,.btn{width:100%;max-width:320px;min-height:52px;border-radius:14px;font:inherit;text-align:center}
+input{background:#ffffff14;border:1px solid #f6c45366;color:var(--cream)}
+.btn{border:0;background:var(--gold);color:var(--bg);font-weight:700}
+.btn:disabled{opacity:.6}
+.link{background:none;border:0;color:var(--blue);font:inherit;text-decoration:underline;padding:12px}
+.err{color:var(--pink);min-height:1.5em}
+#mute{position:fixed;top:calc(10px + env(safe-area-inset-top));left:10px;z-index:5;width:46px;height:46px;border-radius:50%;border:0;background:#ffffff1a;font-size:1.2rem}
+#net{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--pink);color:var(--bg);padding:12px}
+#mArea{position:relative;width:100%;max-width:360px;height:56vh;overflow:hidden}
+.toy{position:absolute;border:0;background:none;font-size:3rem;transition:left .8s,top .8s}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:center;height:100%}
+#hack.on{background:#000}
+#hackText{font-family:monospace;font-size:1.8rem;color:#4dff88}
+#env{position:relative;width:min(280px,80vw);height:180px;border:0;border-radius:12px;background:linear-gradient(#7a3fb0,#4a2278);perspective:700px;box-shadow:0 0 40px #f6c45355}
+.flap{position:absolute;top:0;left:0;right:0;height:60%;background:#9a5bd4;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s}
+#env .seal{position:absolute;top:40%;left:calc(50% - 32px);transition:opacity .4s}
+#env.open .flap{transform:rotateX(180deg)}
+#env.open .seal{opacity:0}
+#card{width:100%;max-width:360px;padding:28px 20px;border-radius:20px;border:2px solid var(--gold);animation:rise 1s both;overflow-wrap:anywhere}
+@keyframes rise{from{opacity:0;transform:translateY(80px) scale(.8)}}
+#card p{white-space:pre-wrap;line-height:1.9;margin-top:14px}
+#card.d1{background:linear-gradient(160deg,#4b1d7a,#22103f)}
+#card.d2{background:linear-gradient(160deg,#ff8fbb,#e45c93);color:#2b0716}
+.d2::before,.d2::after{content:"♥ ★ ♥ ★ ♥";display:block}
+#card.d3{background:linear-gradient(160deg,#1d4f8f,#0d2344);border-color:#cfe3f5}
+.d3::before,.d3::after{content:"❄ ❄ ❄";display:block;color:#cfe3f5}
+#card.d4{background:#0b0a0d;box-shadow:inset 0 0 0 6px #0b0a0d,inset 0 0 0 7px var(--gold)}
+#card.d5{background:radial-gradient(circle at 15% 10%,#ff5c9a66,transparent 35%),radial-gradient(circle at 85% 20%,#46c7f266,transparent 35%),radial-gradient(circle at 50% 100%,#f6c45366,transparent 45%),#1b0d36}
+.d5::before,.d5::after{content:"🎆 🎉 🎆";display:block}
+.next{max-width:360px;margin-top:24px;display:flex;flex-direction:column;gap:12px;align-items:center;animation:rise 1s 2s both}
+.bit{position:fixed;top:45%;left:50%;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:4;animation:burst 1.2s ease-out forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
