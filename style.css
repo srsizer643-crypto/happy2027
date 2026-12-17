@@ -32,18 +32,30 @@ input{background:#ffffff14;border:1px solid #f6c45366;color:var(--cream)}
 #env .seal{position:absolute;top:40%;left:calc(50% - 32px);transition:opacity .4s}
 #env.open .flap{transform:rotateX(180deg)}
 #env.open .seal{opacity:0}
-#card{width:100%;max-width:360px;padding:28px 20px;border-radius:20px;border:2px solid var(--gold);animation:rise 1s both;overflow-wrap:anywhere}
+:is(#card,.card){width:100%;max-width:360px;padding:28px 20px;border-radius:20px;border:2px solid var(--gold);color:var(--cream);overflow-wrap:anywhere}
+#card{animation:rise 1s both}
 @keyframes rise{from{opacity:0;transform:translateY(80px) scale(.8)}}
-#card p{white-space:pre-wrap;line-height:1.9;margin-top:14px}
-#card.d1{background:linear-gradient(160deg,#4b1d7a,#22103f)}
-#card.d2{background:linear-gradient(160deg,#ff8fbb,#e45c93);color:#2b0716}
+:is(#card,.card) p{white-space:pre-wrap;line-height:1.9;margin-top:14px}
+:is(#card,.card).d1{background:linear-gradient(160deg,#4b1d7a,#22103f)}
+:is(#card,.card).d2{background:linear-gradient(160deg,#ff8fbb,#e45c93);color:#2b0716}
 .d2::before,.d2::after{content:"♥ ★ ♥ ★ ♥";display:block}
-#card.d3{background:linear-gradient(160deg,#1d4f8f,#0d2344);border-color:#cfe3f5}
+:is(#card,.card).d3{background:linear-gradient(160deg,#1d4f8f,#0d2344);border-color:#cfe3f5}
 .d3::before,.d3::after{content:"❄ ❄ ❄";display:block;color:#cfe3f5}
-#card.d4{background:#0b0a0d;box-shadow:inset 0 0 0 6px #0b0a0d,inset 0 0 0 7px var(--gold)}
-#card.d5{background:radial-gradient(circle at 15% 10%,#ff5c9a66,transparent 35%),radial-gradient(circle at 85% 20%,#46c7f266,transparent 35%),radial-gradient(circle at 50% 100%,#f6c45366,transparent 45%),#1b0d36}
+:is(#card,.card).d4{background:#0b0a0d;box-shadow:inset 0 0 0 6px #0b0a0d,inset 0 0 0 7px var(--gold)}
+:is(#card,.card).d5{background:radial-gradient(circle at 15% 10%,#ff5c9a66,transparent 35%),radial-gradient(circle at 85% 20%,#46c7f266,transparent 35%),radial-gradient(circle at 50% 100%,#f6c45366,transparent 45%),#1b0d36}
 .d5::before,.d5::after{content:"🎆 🎉 🎆";display:block}
 .next{max-width:360px;margin-top:24px;display:flex;flex-direction:column;gap:12px;align-items:center;animation:rise 1s 2s both}
 .bit{position:fixed;top:45%;left:50%;width:9px;height:9px;border-radius:2px;pointer-events:none;z-index:4;animation:burst 1.2s ease-out forwards}
 @keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+/* الدفعة التالتة: صفحة الإنشاء */
+textarea{width:100%;max-width:360px;padding:14px;border-radius:14px;background:#ffffff14;border:1px solid #f6c45366;color:var(--cream);font:inherit;line-height:1.7;resize:vertical}
+.btn.alt{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+#picks{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:360px}
+.card.pick{padding:16px 8px;font:inherit;font-weight:700;min-height:130px;cursor:pointer}
+.pick:last-child{grid-column:1/-1}
+.pick[aria-pressed=true]{outline:4px solid #fff;outline-offset:3px}
+.pick[aria-pressed=true] span::after{content:" ✓"}
+.url{color:var(--blue);max-width:100%;overflow-wrap:anywhere}
+input,textarea{min-width:0}
+.pick::before,.pick::after{font-size:.85rem;white-space:nowrap}

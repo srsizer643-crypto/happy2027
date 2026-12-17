@@ -26,11 +26,53 @@
 <section id="gift" class="screen"><button id="env" aria-label="افتح الظرف"><i class="flap"></i><i class="seal">★</i></button><p>دوس على الظرف</p></section>
 <section id="letter" class="screen">
   <article id="card"><small>من <strong id="from"></strong></small><p id="body"></p></article>
-  <div class="next"><p>ودلوقتي دورك تبعت رسالتك وهديتك لأحلى ناس تعرفهم!</p><button id="make" class="btn">اصنع مفاجأتك الآن ✨</button><p id="soon"></p></div>
+  <div class="next"><p>ودلوقتي دورك تبعت رسالتك وهديتك لأحلى ناس تعرفهم!</p><button id="make" class="btn">اصنع مفاجأتك الآن ✨</button></div>
+</section>
+<section id="cInfo" class="screen">
+  <h2>دلوقتي دورك تبعت هديتك 🎁</h2>
+  <p id="left"></p>
+  <label for="sender">اسمك (المرسل)</label><input id="sender" maxlength="40" autocomplete="off">
+  <label for="to">هتبعت لمين؟</label><input id="to" maxlength="40" autocomplete="off" placeholder="اسم صاحبك">
+  <label for="newCode">الكود السري الجديد</label><input id="newCode" maxlength="64" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="K7QM-4XPD">
+  <button id="gen" class="link">توليد كود عشوائي 🎲</button>
+  <p id="infoErr" class="err" role="alert"></p>
+  <button id="toDesign" class="btn">اختار الكارت</button>
+  <button class="link" data-go="letter">رجوع للرسالة</button>
+</section>
+<section id="cDesign" class="screen">
+  <h2>اختار شكل الكارت</h2>
+  <div id="picks"></div>
+  <button id="toWrite" class="btn">اكتب رسالتك</button>
+  <button class="link" data-go="cInfo">رجوع للبيانات</button>
+</section>
+<section id="cWrite" class="screen">
+  <h2>اكتب رسالتك ✍️</h2>
+  <textarea id="msg" rows="5" aria-label="نص الرسالة" placeholder="اكتب اللي في قلبك..."></textarea>
+  <small id="count"></small>
+  <article id="preview" class="card"></article>
+  <p id="saveErr" class="err" role="alert"></p>
+  <button id="save" class="btn">احفظ الهدية 🎁</button>
+  <button id="relog" class="btn alt" hidden>افتح رسالتك من جديد</button>
+  <button class="link" data-go="cDesign">تغيير التصميم</button>
+  <button class="link" data-go="cInfo">تغيير البيانات</button>
+</section>
+<section id="done" class="screen">
+  <h2>مبروك! هديتك بقت جاهزة 🎉</h2>
+  <p>المستلم: <strong id="okTo"></strong></p>
+  <p>الكود: <strong id="okCode" dir="ltr"></strong></p>
+  <article id="okCard" class="card"></article>
+  <a id="okLink" class="url" dir="ltr"></a>
+  <button id="share" class="btn">شارك المفاجأة 💌</button>
+  <button id="copyLink" class="btn alt">انسخ الرابط</button>
+  <button id="copyCode" class="btn alt">انسخ الاسم والكود</button>
+  <p id="copied" role="status"></p>
+  <button id="again" class="link">اعمل هدية تانية</button>
+  <button class="link" data-go="letter">رجوع لرسالتك</button>
 </section>
 </main>
 <script src="config.js"></script>
 <script src="missions.js"></script>
 <script src="script.js"></script>
+<script src="create.js"></script>
 </body>
 </html>

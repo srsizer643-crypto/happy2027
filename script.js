@@ -53,6 +53,7 @@ async function login() {
 }
 function mission() {
   show('mission'); $('skip').hidden = true;
+  $('env').disabled = false; $('env').classList.remove('open'); // عشان الدخول التاني
   $('skip').onclick = runMission($('mArea'), $('mTitle'), hack, ding);
   skipTimer = setTimeout(() => $('skip').hidden = false, 20000);
 }
@@ -71,7 +72,6 @@ $('env').onclick = () => {
     show('letter'); burst(); ding(1040);
   }, 900);
 };
-$('make').onclick = () => $('soon').textContent = 'صفحة الإنشاء جاية في الدفعة التالتة ⏳';
 $('mute').onclick = () => { muted = !muted; $('mute').textContent = muted ? '🔇' : '🔊'; };
 $('go').onclick = login;
 $('code').onkeydown = e => { if (e.key === 'Enter') login(); };
